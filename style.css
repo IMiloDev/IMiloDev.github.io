@@ -937,6 +937,10 @@ body {
             scale .8s cubic-bezier(.2,.8,.2,1);
     }
 
+    .tarjeta.visible {
+        animation: mecer 3.9s ease-in-out .8s infinite;
+    }
+
     .tarjeta:nth-of-type(2) {
         transition-delay: .12s;
     }
@@ -947,6 +951,8 @@ body {
     width: 100%;
     aspect-ratio: 1.22 / 1;
     isolation: isolate;
+    transform-origin: 80% 68%;
+    --r: 0deg;
 }
 
 .disco {
