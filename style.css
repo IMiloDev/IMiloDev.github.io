@@ -893,42 +893,48 @@ body {
 
 .canciones {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 56px 0 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(34px, 7vw, 76px);
+    padding: 56px 18px 22px;
     background: var(--paper);
 }
 
 .canciones::before {
     content: "";
+    flex-basis: 100%;
     width: 56%;
     height: 1px;
-    margin-bottom: 30px;
+    margin-bottom: 12px;
     background: linear-gradient(90deg, #0000, #c9889a, #0000);
 }
 
 .tarjeta {
+    position: relative;
+    z-index: 0;
     display: flex;
-    align-items: center;
-    gap: 14px;
-    width: 88%;
-    padding: 9px 14px 9px 9px;
-    border-radius: 10px;
-    background: #2c1e22;
-    box-shadow: 0 6px 14px #3a0b1238;
+    flex-direction: column;
+    align-items: flex-start;
+    width: min(230px, 42vw);
+    padding: 0;
     opacity: 0;
-    translate: 0 22px;
+    translate: 0 26px;
+    scale: .94;
 }
 
 .tarjeta.visible {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .tarjeta {
-        transition: opacity .7s ease, translate .8s cubic-bezier(.2,.8,.2,1);
+        transition:
+            opacity .7s ease,
+            translate .8s cubic-bezier(.2,.8,.2,1),
+            scale .8s cubic-bezier(.2,.8,.2,1);
     }
 
     .tarjeta:nth-of-type(2) {
@@ -936,61 +942,127 @@ body {
     }
 }
 
-.cover {
+.disco-contenedor {
     position: relative;
-    flex: none;
-    width: 56px;
-    height: 56px;
-    overflow: hidden;
-    border-radius: 5px;
-    background: linear-gradient(135deg, #d98ba0, #a73d5c);
+    width: 100%;
+    aspect-ratio: 1.22 / 1;
+    isolation: isolate;
 }
 
-.cover::after {
-    content: "♪";
+.disco {
     position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: #fff1f3;
-    font-size: 26px;
+    z-index: 0;
+    top: 4%;
+    right: 0;
+    width: 83%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at center, #f7f3f1 0 8%, #d8d4d2 8.3% 8.8%, #151416 9% 10%, transparent 10.3%),
+        repeating-radial-gradient(circle at center, #242326 0 1px, #111012 2px 4px, #29272a 5px 6px),
+        #151416;
+    box-shadow: 0 8px 18px #38232a35, inset -8px -5px 16px #0008, inset 5px 4px 12px #ffffff20;
+    transition: transform .55s cubic-bezier(.2,.8,.2,1);
 }
 
-.cover img {
+.disco::after {
+    content: "";
     position: absolute;
-    inset: 0;
+    inset: 9%;
+    border: 1px solid #ffffff12;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 8px, #ffffff0b 9px 10px);
+}
+
+.disco-centro {
+    position: absolute;
     z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 28%;
+    aspect-ratio: 1;
+    border: 1px solid #d8d0cf;
+    border-radius: 50%;
+    background: #f5efed;
+    transform: translate(-50%, -50%);
+}
+
+.disco-centro::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #b8b0ae;
+    transform: translate(-50%, -50%);
+}
+
+.album-portada {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 76%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #d9cfd0;
+    border-radius: 3px;
+    background: linear-gradient(145deg, #fffdfc, #eee7e5);
+    box-shadow: 0 7px 18px #3a20251c;
+}
+
+.album-portada::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, #ffffff18, transparent 48%, #00000008);
+}
+
+.album-portada img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
 
+.tarjeta:hover .disco {
+    transform: translateX(8px) rotate(5deg);
+}
+
 .datos {
     display: flex;
-    flex: 1;
     flex-direction: column;
     gap: 3px;
-    min-width: 0;
+    margin-top: 12px;
+    padding-left: 2px;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 .datos strong {
-    color: #fff;
-    font-size: 17px;
-    font-weight: 700;
+    color: #432b31;
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.1;
 }
 
 .datos span {
-    color: #c3adb3;
-    font-size: 14px;
+    color: #987d84;
+    font-size: 13px;
+    letter-spacing: .02em;
 }
 
-.mas {
-    flex: none;
-    width: 26px;
-    height: 26px;
-    fill: none;
-    stroke: #c3adb3;
-    stroke-width: 1.6;
-    stroke-linecap: round;
+@media (max-width: 420px) {
+    .canciones {
+        gap: 28px 22px;
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .tarjeta {
+        width: min(205px, 42vw);
+    }
 }
